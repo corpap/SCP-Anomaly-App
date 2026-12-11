@@ -66,7 +66,6 @@ LINK - https://anomalylog.uc.r.appspot.com
 A native iPhone app cannot have a web address, so the same two tables and two features were also built as a small web app in the `anomalylog-web/` folder and deployed to Google Cloud.
 
 - **Stack:** Python, Flask, PostgreSQL (Cloud SQL), hosted on App Engine. Deployment steps are in `anomalylog-web/DEPLOY.md`.
-- **Live URL:** (paste your address here)
 - **Same design:** `locations` and `anomalies` tables, the same composite index, and a foreign key (PostgreSQL always enforces it).
 - **SQL injection:** every value goes to the database as a bound parameter (`%s` placeholders with the pg8000 driver). The few SQL fragments built in code are fixed text with no user input, and HTML pages escape all displayed text.
 - **Transactions:** each web request runs in one transaction that commits on success and rolls back on any error. Creating the tables and seeding the locations is one transaction guarded by an advisory lock, so two app instances starting together cannot collide. PostgreSQL's default isolation level is READ COMMITTED.
