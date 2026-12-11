@@ -72,3 +72,7 @@ A native iPhone app cannot have a web address, so the same two tables and two fe
 - **Transactions:** each web request runs in one transaction that commits on success and rolls back on any error. Creating the tables and seeding the locations is one transaction guarded by an advisory lock, so two app instances starting together cannot collide. PostgreSQL's default isolation level is READ COMMITTED.
 - **Security:** the database has no authorized networks; the app reaches it only through Google's authenticated Cloud SQL connector. The database password lives only in `app.yaml`, which is not committed (see `.gitignore`).
 - **Known gaps:** no user login and no CSRF protection, which is acceptable for a class project.
+
+## AI Usage
+
+I used Claude and the built in copilot within vscode for help with things such as syntax, figuring out what errors mean, debugging, code cleanup/improvement, and overall issue detection using the handouts. I also used it a lot whilst setting up the web version of the app for extra credit because there were quite a few command line issues which I was not sure how to handle. Everything that ai wrote is understood and verified by me.
