@@ -61,6 +61,8 @@ The debug build prints SQLite's query plan for both report cases to the Xcode co
 
 ## Cloud version (extra credit)
 
+LINK - https://anomalylog.uc.r.appspot.com
+
 A native iPhone app cannot have a web address, so the same two tables and two features were also built as a small web app in the `anomalylog-web/` folder and deployed to Google Cloud.
 
 - **Stack:** Python, Flask, PostgreSQL (Cloud SQL), hosted on App Engine. Deployment steps are in `anomalylog-web/DEPLOY.md`.
