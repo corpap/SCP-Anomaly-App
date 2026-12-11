@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0">Report</h2>
+  <form method="get" action="{{ url_for('report') }}">
+    <div class="row">
+      <div>
+        <label for="location">Location</label>
+        <!-- Built from a live database query on every page load -->
+        <select id="location" name="location">
+          <option value="">All locations</option>
+          {% for loc_id, loc_name in locations %}
+          <option value="{{ loc_id }}" {% if loc_id|string == selected_location %}selected{% endif %}>{{ loc_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="min_threat">Minimum threat</label>
+        <input id="min_threat" name="min_threat" type="number" min="1" max="5" value="{{ min_threat }}">
+      </div>
+      <div>
+        <label for="max_threat">Maximum threat</label>
+        <input id="max_threat" name="max_threat" type="number" min="1" max="5" value="{{ max_threat }}">
+      </div>
+    </div>
+    <p style="margin-bottom:0"><button type="submit">Run report</button></p>
+  </form>
+</div>
+
+<div class="card stats">
+  <div class="stat"><span class="muted">Matching anomalies</span><b>{{ count }}</b></div>
+  <div class="stat"><span class="muted">Average threat level</span><b>{{ "%.2f"|format(average) }}</b></div>
+</div>
+
+<div class="card">
+  {% if rows %}
+  <table>
+    <thead><tr><th>Designation</th><th>Class</th><th>Threat</th><th>Location</th><th>Description</th><th>Containment</th></tr></thead>
+    <tbody>
+      {% for id, designation, anomaly_class, threat, location, description, containment in rows %}
+      <tr>
+        <td>{{ designation }}</td>
+        <td>{{ anomaly_class }}</td>
+        <td>{{ threat }}</td>
+        <td>{{ location }}</td>
+        <td>{{ description }}</td>
+        <td>{{ containment }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="muted" style="margin:0">No anomalies match these filters.</p>
+  {% endif %}
+</div>
+{% endblock %}

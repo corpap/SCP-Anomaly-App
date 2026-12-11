@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2 style="margin-top:0">{{ title }}</h2>
+  <form method="post" action="{{ action }}">
+    <label for="designation">Designation</label>
+    <input id="designation" name="designation" maxlength="100" value="{{ values.designation }}" placeholder="e.g. SCP-GF-010" required>
+
+    <div class="row">
+      <div>
+        <label for="anomaly_class">Class</label>
+        <select id="anomaly_class" name="anomaly_class">
+          {% for c in classes %}
+          <option value="{{ c }}" {% if c == values.anomaly_class %}selected{% endif %}>{{ c }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label for="threat_level">Threat level (1 to 5)</label>
+        <input id="threat_level" name="threat_level" type="number" min="1" max="5" value="{{ values.threat_level }}" required>
+      </div>
+      <div>
+        <label for="location_id">Location</label>
+        <!-- Built from a live database query on every page load -->
+        <select id="location_id" name="location_id" required>
+          <option value="" disabled {% if not values.location_id %}selected{% endif %}>Choose...</option>
+          {% for loc_id, loc_name in locations %}
+          <option value="{{ loc_id }}" {% if loc_id|string == values.location_id|string %}selected{% endif %}>{{ loc_name }}</option>
+          {% endfor %}
+        </select>
+      </div>
+    </div>
+
+    <label for="description">Description</label>
+    <textarea id="description" name="description">{{ values.description }}</textarea>
+
+    <label for="containment_class">Containment procedure</label>
+    <textarea id="containment_class" name="containment_class">{{ values.containment_class }}</textarea>
+
+    <p style="margin-bottom:0">
+      <button type="submit">Save</button>
+      &nbsp;<a href="{{ url_for('index') }}">Cancel</a>
+    </p>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,14 @@
+# Template: DEPLOY.md shows how to turn this into app.yaml.
+# Never commit the real app.yaml to GitHub (it contains the database password).
+runtime: python312
+entrypoint: gunicorn -b :$PORT -w 2 main:app
+
+automatic_scaling:
+  max_instances: 2
+
+env_variables:
+  INSTANCE_CONNECTION_NAME: "__INSTANCE_CONNECTION_NAME__"
+  DB_USER: "postgres"
+  DB_PASS: "__DB_PASS__"
+  DB_NAME: "anomalylog"
+  SECRET_KEY: "__SECRET_KEY__"
